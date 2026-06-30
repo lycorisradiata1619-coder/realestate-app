@@ -1,6 +1,10 @@
 // 物件情報を表示するカードコンポーネント
-export default function PropertyCard({ property }) {
-  const { name, rent, area, rooms, age } = property
+// onEdit・onDelete を props で受け取り、ボタンから呼び出す
+export default function PropertyCard({ property, onEdit, onDelete }) {
+  const { name, rent, area, rooms, created_at } = property
+
+  // 登録日を「YYYY/MM/DD」形式に変換
+  const registeredDate = new Date(created_at).toLocaleDateString('ja-JP')
 
   return (
     <div className="property-card">
@@ -22,14 +26,24 @@ export default function PropertyCard({ property }) {
             <span className="info-value">{rooms}</span>
           </div>
           <div className="info-row">
-            <span className="info-label">築年数</span>
-            <span className="info-value">{age}年</span>
+            <span className="info-label">登録日</span>
+            <span className="info-value">{registeredDate}</span>
           </div>
         </div>
 
         <div className="property-rent">
           <span className="rent-amount">¥{rent.toLocaleString()}</span>
           <span className="rent-unit">/月</span>
+        </div>
+
+        {/* 編集・削除ボタン */}
+        <div className="card-actions">
+          <button className="btn-edit" onClick={onEdit}>
+            編集
+          </button>
+          <button className="btn-delete" onClick={onDelete}>
+            削除
+          </button>
         </div>
       </div>
     </div>
